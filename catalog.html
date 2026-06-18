@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог продукции | Amper Service</title>
+  <meta name="description" content="Каталог промышленной электроники: частотные преобразователи, коллаборативные роботы, сервоприводы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="mobile-overlay"></div>
+
+<div class="top-bar">
+  <canvas id="electric-canvas"></canvas>
+  <div class="container">
+    <div class="top-bar__info">
+      <a href="tel:+380957009933"><i class="fas fa-phone"></i> +38 095 700 99 33</a>
+      <a href="tel:+380967009933"><i class="fas fa-phone"></i> +38 096 700 99 33</a>
+      <a href="#"><i class="fas fa-envelope"></i> info@amperservice.com</a>
+      <span><i class="fas fa-clock"></i> Техподдержка 24/7</span>
+    </div>
+    <div class="top-bar__social">
+      <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      <a href="#" aria-label="Viber"><i class="fab fa-viber"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <div class="lang-switch">
+        <a href="#" class="active">ru</a>
+        <a href="#">ua</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo__wrapper">
+        <img src="img/logo.png" alt="Amper Service" draggable="false">
+        <div class="logo__particles"></div>
+      </div>
+      <div class="logo__text">
+        Amper Service
+        <span>Ремонт промышленной электроники</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <div class="dropdown">
+        <a href="catalog.html" class="active">Каталог продукции <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown__menu">
+          <a href="#hv100">Частотные преобразователи HV100</a>
+          <a href="#hv320">Частотные преобразователи HV320</a>
+          <a href="#robots">Коллаборативные роботы X Series</a>
+          <a href="#robots">Промышленные роботы B Series</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="services.html">Ремонт оборудования <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown__menu">
+          <a href="services/remont-preobrazovatelei.html">Преобразователи частоты</a>
+          <a href="services/remont-operator.html">Операторские панели</a>
+          <a href="services/remont-servoprivodov.html">Сервоприводы</a>
+          <a href="services/remont-servodvigatelei.html">Серводвигатели</a>
+          <a href="services/remont-upp.html">Устройства плавного пуска</a>
+        </div>
+      </div>
+      <a href="servisnyj-kontrakt.html">Сервисный контракт</a>
+      <a href="o-kompanii.html">О компании</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="#consultation" class="btn btn-primary">Консультация</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="index.html">Главная</a> / <span>Каталог продукции</span>
+    </div>
+    <h1>Каталог продукции</h1>
+    <p>Промышленная электроника ведущих мировых производителей</p>
+  </div>
+</section>
+
+<section class="content-page">
+  <div class="container">
+    <div class="content-page__grid">
+      <div class="content-page__body">
+        <h2 id="hv100" style="scroll-margin-top:100px;">Частотные преобразователи HV100</h2>
+        <p>Серия HV100 — это высокопроизводительные векторные частотные преобразователи для управления асинхронными и синхронными двигателями. Идеальное решение для широкого спектра промышленных применений.</p>
+        <ul>
+          <li>Диапазон мощностей: 0.4–15 кВт</li>
+          <li>Векторное управление без датчика обратной связи</li>
+          <li>Встроенный ПИД-регулятор</li>
+          <li>Поддержка Modbus RTU</li>
+          <li>Компактный дизайн, простой монтаж</li>
+        </ul>
+        <p style="margin-bottom:30px;"><a href="#consultation" class="btn btn-primary" style="padding:10px 24px;font-size:0.85rem;">Узнать цену</a></p>
+
+        <h2 id="hv320" style="scroll-margin-top:100px;">Частотные преобразователи HV320</h2>
+        <p>Серия HV320 — мощные частотные преобразователи для сложных промышленных применений. Расширенный набор функций для точного управления двигателями.</p>
+        <ul>
+          <li>Диапазон мощностей: 0.75–500 кВт</li>
+          <li>Векторное управление с обратной связью и без</li>
+          <li>Встроенный тормозной ключ</li>
+          <li>Поддержка Modbus, Profibus, CANopen</li>
+          <li>Встроенный фильтр ЭМС</li>
+        </ul>
+        <p style="margin-bottom:30px;"><a href="#consultation" class="btn btn-primary" style="padding:10px 24px;font-size:0.85rem;">Узнать цену</a></p>
+
+        <h2 id="robots" style="scroll-margin-top:100px;">Коллаборативные роботы X Series</h2>
+        <p>Современные коллаборативные роботы для автоматизации производственных процессов. Безопасная работа рядом с человеком без защитных ограждений.</p>
+        <ul>
+          <li>Грузоподъемность: 5–20 кг</li>
+          <li>Радиус действия: 900–1300 мм</li>
+          <li>6 степеней свободы</li>
+          <li>Встроенные датчики крутящего момента</li>
+          <li>Простое программирование методом обучения</li>
+        </ul>
+
+        <h2>Промышленные роботы B Series</h2>
+        <p>Высокоскоростные промышленные роботы для задач паллетирования, сварки, покраски и перемещения тяжелых грузов.</p>
+        <ul>
+          <li>Грузоподъемность: 50–300 кг</li>
+          <li>Радиус действия: 2000–3000 мм</li>
+          <li>Высокая скорость и точность позиционирования</li>
+          <li>Промышленная защита IP65</li>
+        </ul>
+
+        <p style="margin-top:20px;">Для получения полного каталога с ценами и техническими характеристиками оставьте заявку — наши специалисты предоставят всю необходимую информацию.</p>
+        <p><a href="#consultation" class="btn btn-primary">Получить каталог с ценами</a></p>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar__block">
+          <h3>Категории</h3>
+          <ul class="sidebar__links">
+            <li><a href="#hv100"><i class="fas fa-chevron-right"></i> Преобразователи HV100</a></li>
+            <li><a href="#hv320"><i class="fas fa-chevron-right"></i> Преобразователи HV320</a></li>
+            <li><a href="#robots"><i class="fas fa-chevron-right"></i> Роботы X Series</a></li>
+            <li><a href="#robots"><i class="fas fa-chevron-right"></i> Роботы B Series</a></li>
+          </ul>
+        </div>
+        <div class="sidebar__block">
+          <h3>Контакты</h3>
+          <div class="sidebar__contacts">
+            <p><i class="fas fa-phone"></i> <a href="tel:+380957009933">+38 095 700 99 33</a></p>
+            <p><i class="fas fa-phone"></i> <a href="tel:+380967009933">+38 096 700 99 33</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="cta-form" id="consultation">
+  <div class="container">
+    <h2 class="cta-form__title">Запросить каталог</h2>
+    <p class="cta-form__subtitle">Оставьте заявку, и мы отправим вам полный каталог с ценами и техническими характеристиками</p>
+    <form class="cta-form__form">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="+38 (___) ___ __ __" required>
+      <button type="submit" class="btn btn-primary">Получить каталог</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col footer__about">
+        <h3>О компании</h3>
+        <p>Специалисты компании "Amper Service" имеют многолетний опыт работы в сфере ремонта и обслуживания промышленной электроники.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h3>Каталог</h3>
+        <ul class="footer__links">
+          <li><a href="#hv100"><i class="fas fa-chevron-right"></i> HV100</a></li>
+          <li><a href="#hv320"><i class="fas fa-chevron-right"></i> HV320</a></li>
+          <li><a href="#robots"><i class="fas fa-chevron-right"></i> Коллаборативные роботы</a></li>
+          <li><a href="#robots"><i class="fas fa-chevron-right"></i> Промышленные роботы</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Меню</h3>
+        <ul class="footer__links">
+          <li><a href="servisnyj-kontrakt.html">Сервисный контракт</a></li>
+          <li><a href="o-kompanii.html">О компании</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Контакты</h3>
+        <div class="footer__contact">
+          <p><i class="fas fa-map-marker-alt"></i> г. Запорожье, просп. Соборный 158</p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+380957009933">+38 095 700 99 33</a></p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+380967009933">+38 096 700 99 33</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2012-2026 АМПЕР СЕРВИС.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" aria-label="Наверх">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>

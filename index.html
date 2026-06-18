@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amper Service — Ремонт промышленной электроники</title>
+  <meta name="description" content="Срочный ремонт промышленной электроники. Бесплатная диагностика. Гарантия 12 месяцев. Официальный партнер SIEMENS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- THREE.js for 3D Logo -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+<!-- ===== Mobile Overlay ===== -->
+<div class="mobile-overlay"></div>
+
+<!-- ===== Top Bar ===== -->
+<div class="top-bar">
+  <canvas id="electric-canvas"></canvas>
+  <div class="container">
+    <div class="top-bar__info">
+      <a href="tel:+380957009933"><i class="fas fa-phone"></i> +38 095 700 99 33</a>
+      <a href="tel:+380967009933"><i class="fas fa-phone"></i> +38 096 700 99 33</a>
+      <a href="#"><i class="fas fa-envelope"></i> info@amperservice.com</a>
+      <span><i class="fas fa-clock"></i> Техподдержка 24/7</span>
+    </div>
+    <div class="top-bar__social">
+      <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+      <a href="#" aria-label="Viber"><i class="fab fa-viber"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <div class="lang-switch">
+        <a href="#" class="active">ru</a>
+        <a href="#">ua</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo__wrapper">
+        <img src="img/logo.png" alt="Amper Service" draggable="false">
+        <div class="logo__particles"></div>
+      </div>
+      <div class="logo__text">
+        Amper Service
+        <span>Ремонт промышленной электроники</span>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <div class="dropdown">
+        <a href="catalog.html">Каталог продукции <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:4px;"></i></a>
+        <div class="dropdown__menu">
+          <a href="catalog.html#hv100">Частотные преобразователи HV100</a>
+          <a href="catalog.html#hv320">Частотные преобразователи HV320</a>
+          <a href="catalog.html#robots">Коллаборативные роботы X Series</a>
+          <a href="catalog.html#robots">Промышленные роботы B Series</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="services.html">Ремонт оборудования <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:4px;"></i></a>
+        <div class="dropdown__menu">
+          <a href="services/remont-preobrazovatelei.html">Преобразователи частоты</a>
+          <a href="services/remont-operator.html">Операторские панели</a>
+          <a href="services/remont-servoprivodov.html">Сервоприводы</a>
+          <a href="services/remont-servodvigatelei.html">Серводвигатели</a>
+          <a href="services/remont-upp.html">Устройства плавного пуска</a>
+        </div>
+      </div>
+      <a href="servisnyj-kontrakt.html">Сервисный контракт</a>
+      <a href="o-kompanii.html">О компании</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="#consultation" class="btn btn-primary">Бесплатная консультация</a>
+    </nav>
+
+    <button class="menu-toggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== Hero Section ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1><span class="highlight">Срочный</span> ремонт промышленной электроники</h1>
+        <p>Amper Service – ваш надежный партнер в сфере обслуживания и модернизации промышленной электроники. Более 10 000 успешных ремонтов.</p>
+        <div class="hero__btns">
+          <a href="#consultation" class="btn btn-primary">Заказать звонок</a>
+          <a href="#services" class="btn btn-outline">Наши услуги</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div id="hero3D" class="hero__illustration" aria-label="3D-логотип Amper Service">
+          <!-- 3D логотип будет здесь -->
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__stats">
+      <div class="hero__stat fade-in">
+        <div class="hero__stat-icon"><i class="fas fa-microscope"></i></div>
+        <div class="hero__stat-num">Бесплатно</div>
+        <div class="hero__stat-label">Диагностика</div>
+      </div>
+      <div class="hero__stat fade-in">
+        <div class="hero__stat-icon"><i class="fas fa-bolt"></i></div>
+        <div class="hero__stat-num">24 часа</div>
+        <div class="hero__stat-label">Срочный ремонт</div>
+      </div>
+      <div class="hero__stat fade-in">
+        <div class="hero__stat-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="hero__stat-num">12 мес.</div>
+        <div class="hero__stat-label">Гарантия</div>
+      </div>
+      <div class="hero__stat fade-in">
+        <div class="hero__stat-icon"><i class="fas fa-handshake"></i></div>
+        <div class="hero__stat-num">Официальный</div>
+        <div class="hero__stat-label">Партнер SIEMENS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services Section ===== -->
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title fade-in">Чем мы занимаемся</h2>
+    <p class="section-subtitle fade-in">Профессиональный ремонт и обслуживание промышленной электроники любого уровня сложности</p>
+
+    <div class="services__grid">
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-wave-square"></i></div>
+        <div class="service-card__title">Ремонт преобразователей частоты</div>
+        <div class="service-card__text">Более 10 000 успешных ремонтов частотников мощностью от 0,4 до 700+ кВт. Siemens, ABB, Schneider Electric, Danfoss и др.</div>
+        <a href="services/remont-preobrazovatelei.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-tablet-alt"></i></div>
+        <div class="service-card__title">Ремонт операторских панелей</div>
+        <div class="service-card__text">Восстановление сенсорных и кнопочных панелей управления. Ремонт дисплеев, сенсорных стекол, шлейфов и контроллеров.</div>
+        <a href="services/remont-operator.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-cogs"></i></div>
+        <div class="service-card__title">Ремонт сервоприводов</div>
+        <div class="service-card__text">Экспертиза в Siemens Sinamics S120, Simodrive 611. Ремонт сервоусилителей, блоков питания и управления.</div>
+        <a href="services/remont-servoprivodov.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-fan"></i></div>
+        <div class="service-card__title">Ремонт серводвигателей</div>
+        <div class="service-card__text">Ремонт энкодеров, датчиков Холла, перемотка статоров, замена подшипников и балансировка роторов.</div>
+        <a href="services/remont-servodvigatelei.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-tachometer-alt"></i></div>
+        <div class="service-card__title">Ремонт устройств плавного пуска</div>
+        <div class="service-card__text">Работа с Siemens, ABB, Schneider, KEB, Baumüller. Восстановление силовых модулей и плат управления.</div>
+        <a href="services/remont-upp.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-headset"></i></div>
+        <div class="service-card__title">Техническая поддержка</div>
+        <div class="service-card__text">Круглосуточная техническая поддержка на всех этапах — от диагностики до запуска оборудования в эксплуатацию.</div>
+        <a href="servisnyj-kontrakt.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-card__icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="service-card__title">Продажа промышленной электроники</div>
+        <div class="service-card__text">Поставка частотных преобразователей, контроллеров, сервоприводов и комплектующих от ведущих мировых производителей.</div>
+        <a href="catalog.html" class="service-card__link">Подробнее <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services List (Услуги Amper Service) ===== -->
+<section class="services-list">
+  <div class="container">
+    <h2 class="section-title fade-in">Услуги Amper Service</h2>
+    <p class="section-subtitle fade-in">Комплексный подход к обслуживанию промышленного оборудования</p>
+
+    <div class="services-list__grid">
+      <div class="serv-list-item fade-in">
+        <div class="serv-list-item__icon"><i class="fas fa-tools"></i></div>
+        <div>
+          <div class="serv-list-item__title">Ремонт промышленной электроники</div>
+          <div class="serv-list-item__text">Диагностика и восстановление оборудования любой сложности с гарантией до 12 месяцев</div>
+        </div>
+      </div>
+
+      <div class="serv-list-item fade-in">
+        <div class="serv-list-item__icon"><i class="fas fa-industry"></i></div>
+        <div>
+          <div class="serv-list-item__title">Продажа оборудования автоматизации</div>
+          <div class="serv-list-item__text">Широкий выбор промышленных контроллеров, частотников, сервоприводов и компонентов</div>
+        </div>
+      </div>
+
+      <div class="serv-list-item fade-in">
+        <div class="serv-list-item__icon"><i class="fas fa-file-contract"></i></div>
+        <div>
+          <div class="serv-list-item__title">Комплексное сервисное обслуживание</div>
+          <div class="serv-list-item__text">Сервисный контракт на регулярное обслуживание вашего парка оборудования</div>
+        </div>
+      </div>
+
+      <div class="serv-list-item fade-in">
+        <div class="serv-list-item__icon"><i class="fas fa-life-ring"></i></div>
+        <div>
+          <div class="serv-list-item__title">Техническая поддержка на всех этапах</div>
+          <div class="serv-list-item__text">Помощь в выборе, установке, настройке и эксплуатации оборудования 24/7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features / Advantages ===== -->
+<section class="features">
+  <div class="container">
+    <h2 class="section-title fade-in">Преимущества для вас</h2>
+    <p class="section-subtitle fade-in">Почему выбирают Amper Service — более 10 лет на рынке</p>
+
+    <div class="features__grid">
+      <div class="feature-item fade-in">
+        <div class="feature-item__icon"><i class="fas fa-certificate"></i></div>
+        <div class="feature-item__title">Оригинальные запчасти</div>
+        <div class="feature-item__text">Работаем только с оригинальными комплектующими от производителей</div>
+      </div>
+
+      <div class="feature-item fade-in">
+        <div class="feature-item__icon"><i class="fas fa-percentage"></i></div>
+        <div class="feature-item__title">Стоимость не более 25%</div>
+        <div class="feature-item__text">Стоимость ремонта не превышает 25% от цены нового оборудования</div>
+      </div>
+
+      <div class="feature-item fade-in">
+        <div class="feature-item__icon"><i class="fas fa-clock"></i></div>
+        <div class="feature-item__title">Срочный ремонт за 24ч</div>
+        <div class="feature-item__text">Экспресс-ремонт для критически важного оборудования</div>
+      </div>
+
+      <div class="feature-item fade-in">
+        <div class="feature-item__icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="feature-item__title">Гарантия от 6 до 12 мес.</div>
+        <div class="feature-item__text">Все работы гарантируются на срок от 6 до 12 месяцев</div>
+      </div>
+
+      <div class="feature-item fade-in">
+        <div class="feature-item__icon"><i class="fas fa-headset"></i></div>
+        <div class="feature-item__title">Техподдержка 24/7</div>
+        <div class="feature-item__text">Круглосуточная поддержка и консультации специалистов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA Form ===== -->
+<section class="cta-form" id="consultation">
+  <div class="container">
+    <h2 class="cta-form__title fade-in">Заказать консультацию</h2>
+    <p class="cta-form__subtitle fade-in">Оставьте заявку, и мы обязательно с вами свяжемся — 24/7 на связи!</p>
+
+    <form class="cta-form__form fade-in">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="+38 (___) ___ __ __" required>
+      <button type="submit" class="btn btn-primary">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Clients ===== -->
+<section class="clients">
+  <div class="container">
+    <h2 class="section-title fade-in">Нам доверяют ремонт техники</h2>
+    <p class="section-subtitle fade-in">Ведущие промышленные предприятия Украины</p>
+
+    <div class="clients__grid">
+      <div class="client-item fade-in">Carlsberg</div>
+      <div class="client-item fade-in">Danone</div>
+      <div class="client-item fade-in">Henkel</div>
+      <div class="client-item fade-in">Philip Morris</div>
+      <div class="client-item fade-in">SwissPan</div>
+      <div class="client-item fade-in">Азовмаш</div>
+      <div class="client-item fade-in">Centravis</div>
+      <div class="client-item fade-in">ДТЕК</div>
+      <div class="client-item fade-in">Interpipe</div>
+      <div class="client-item fade-in">Kernel</div>
+      <div class="client-item fade-in">МХП</div>
+      <div class="client-item fade-in">Sandora</div>
+      <div class="client-item fade-in">Геркулес</div>
+      <div class="client-item fade-in">Яготинское</div>
+      <div class="client-item fade-in">УБК</div>
+      <div class="client-item fade-in">Ивченко Прогресс</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== How We Work ===== -->
+<section class="how-we-work">
+  <div class="container">
+    <h2 class="section-title fade-in">Как мы работаем</h2>
+    <p class="section-subtitle fade-in">Прозрачный процесс ремонта от получения до запуска</p>
+
+    <div class="steps">
+      <div class="step fade-in">
+        <div class="step__num">1</div>
+        <div class="step__title">Отправка</div>
+        <div class="step__text">Новая почта, 1-2 дня</div>
+      </div>
+      <div class="step fade-in">
+        <div class="step__num">2</div>
+        <div class="step__title">Диагностика</div>
+        <div class="step__text">1-2 дня, бесплатно</div>
+      </div>
+      <div class="step fade-in">
+        <div class="step__num">3</div>
+        <div class="step__title">Коммерческое предложение</div>
+        <div class="step__text">Заключение + смета</div>
+      </div>
+      <div class="step fade-in">
+        <div class="step__num">4</div>
+        <div class="step__title">Ваше решение</div>
+        <div class="step__text">Вы согласуете ремонт</div>
+      </div>
+      <div class="step fade-in">
+        <div class="step__num">5</div>
+        <div class="step__title">Ремонт</div>
+        <div class="step__text">Качественное восстановление</div>
+      </div>
+      <div class="step fade-in">
+        <div class="step__num">6</div>
+        <div class="step__title">Запуск</div>
+        <div class="step__text">Консультации до/во время/после</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Certificates ===== -->
+<section class="certificates">
+  <div class="container">
+    <h2 class="section-title fade-in">Сертификаты и благодарности</h2>
+    <p class="section-subtitle fade-in">Наши достижения и признание партнеров</p>
+
+    <div class="certificates__grid">
+      <div class="cert-item fade-in">
+        <div class="cert-item__placeholder">
+          <i class="fas fa-award"></i>
+          <span>Сертификат SIEMENS</span>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-item__placeholder">
+          <i class="fas fa-award"></i>
+          <span>Благодарность</span>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-item__placeholder">
+          <i class="fas fa-award"></i>
+          <span>Сертификат HNC</span>
+        </div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-item__placeholder">
+          <i class="fas fa-award"></i>
+          <span>Диплом партнера</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials ===== -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title fade-in">Отзывы наших клиентов</h2>
+    <p class="section-subtitle fade-in">Более 10 000 довольных клиентов за 10 лет работы</p>
+
+    <div class="testimonials__grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-card__text">Обращался по ремонту частотного преобразователя Siemens. Сделали быстро и качественно. Цена порадовала — намного ниже, чем новый. Спасибо!</div>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">АБ</div>
+          <div>
+            <div class="testimonial-card__name">Александр Богун</div>
+            <div class="testimonial-card__date">декабрь 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-card__text">Постоянно сотрудничаем с Amper Service по сервисному контракту. Оперативно реагируют, всегда есть нужные запчасти. Рекомендую как надежного партнера.</div>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">ИМ</div>
+          <div>
+            <div class="testimonial-card__name">Игорь Мирошниченко</div>
+            <div class="testimonial-card__date">сентябрь 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-card__text">Помогли с нестандартной поломкой сервопривода на производственной линии. Диагностика показала проблему, которую другие не могли найти. Отличные специалисты!</div>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">АБ</div>
+          <div>
+            <div class="testimonial-card__name">Андрей Бойко</div>
+            <div class="testimonial-card__date">июнь 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-card__text">Ремонтировали операторскую панель Siemens. Восстановили за 3 дня, хотя в других местах говорили, что проще купить новую за 4000 евро. Экономия существенная.</div>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">ВР</div>
+          <div>
+            <div class="testimonial-card__name">Виталий Романчук</div>
+            <div class="testimonial-card__date">март 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-card__text">Приятно удивлен уровнем сервиса. Предоставили подробный отчет по диагностике, согласовали каждый этап ремонта. Теперь только к вам!</div>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">ДШ</div>
+          <div>
+            <div class="testimonial-card__name">Дмитрий Шишкин</div>
+            <div class="testimonial-card__date">январь 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-card__text">Отремонтировали устройство плавного пуска ABB. Гарантию дали 12 месяцев. Уже полгода работает без нареканий. Спасибо за профессионализм!</div>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">СТ</div>
+          <div>
+            <div class="testimonial-card__name">Сергей Топузлиев</div>
+            <div class="testimonial-card__date">октябрь 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Second CTA Form ===== -->
+<section class="cta-form" id="consultation2">
+  <div class="container">
+    <h2 class="cta-form__title fade-in">Остались вопросы?</h2>
+    <p class="cta-form__subtitle fade-in">Оставьте заявку, и мы обязательно с вами свяжемся — 24/7 на связи!</p>
+
+    <form class="cta-form__form fade-in">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="+38 (___) ___ __ __" required>
+      <button type="submit" class="btn btn-primary">Заказать звонок</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col footer__about">
+        <h3>О компании</h3>
+        <p>Специалисты компании "Amper Service" имеют многолетний опыт работы в сфере ремонта и обслуживания промышленной электроники. Мы являемся официальным партнером SIEMENS и HNC Electric.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h3>Ремонт</h3>
+        <ul class="footer__links">
+          <li><a href="services/remont-preobrazovatelei.html"><i class="fas fa-chevron-right"></i> Сервоусилители</a></li>
+          <li><a href="services/remont-servodvigatelei.html"><i class="fas fa-chevron-right"></i> Серводвигатели</a></li>
+          <li><a href="services/remont-preobrazovatelei.html"><i class="fas fa-chevron-right"></i> Частотные преобразователи</a></li>
+          <li><a href="services/remont-operator.html"><i class="fas fa-chevron-right"></i> Операторские панели</a></li>
+          <li><a href="services/remont-upp.html"><i class="fas fa-chevron-right"></i> Устройства плавного пуска</a></li>
+          <li><a href="services/remont-servoprivodov.html"><i class="fas fa-chevron-right"></i> Сервоприводы</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Меню</h3>
+        <ul class="footer__links">
+          <li><a href="catalog.html"><i class="fas fa-chevron-right"></i> Каталог</a></li>
+          <li><a href="servisnyj-kontrakt.html"><i class="fas fa-chevron-right"></i> Сервисный контракт</a></li>
+          <li><a href="o-kompanii.html"><i class="fas fa-chevron-right"></i> О компании</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Вакансии</a></li>
+          <li><a href="contacts.html"><i class="fas fa-chevron-right"></i> Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Контакты</h3>
+        <div class="footer__contact">
+          <p><i class="fas fa-map-marker-alt"></i> г. Запорожье, просп. Соборный 158</p>
+          <p><i class="fas fa-map-marker-alt"></i> г. Киев, ул. Ирины Жиленко 18</p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+380957009933">+38 095 700 99 33</a></p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+380967009933">+38 096 700 99 33</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:info@amperservice.com">info@amperservice.com</a></p>
+          <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00, Сб: 10:00-15:00</p>
+        </div>
+        <a href="#consultation" class="btn btn-primary" style="margin-top:15px;">Бесплатная консультация</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; 2012-2026 АМПЕР СЕРВИС. Все права защищены.</span>
+      <span>Дизайн и разработка — Веб-студия</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Scroll to Top ===== -->
+<button class="scroll-top" aria-label="Наверх">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
